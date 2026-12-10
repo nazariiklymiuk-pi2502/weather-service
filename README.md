@@ -19,7 +19,8 @@ weather-service/
 ├── data/
 │   ├── weather_data.csv
 │   └── weather_data.json
-└── WC_Nb_Analysis.ipynb   (у гілці feature/colab-analysis)
+├── scripts/validate_data.py
+└── WC_Nb_Analysis_v01_2026-12-09.ipynb   (у гілці feature/colab-analysis)
 ```
 
 ## Формати даних
@@ -27,7 +28,19 @@ weather-service/
 - `weather_data.json`: масив об'єктів з полями `date` (рядок, РРРР-ММ-ДД), `temp` (число, °C), `humidity` (число, %).
 
 ## Запуск аналізу в Colab
-1. Відкрити `WC_Nb_Analysis.ipynb` у Google Colab (Файл → Відкрити блокнот → GitHub).
+1. Відкрити [ноутбук у Colab](https://colab.research.google.com/github/nazariiklymiuk-pi2502/weather-service/blob/feature/colab-analysis/WC_Nb_Analysis_v01_2026-12-09.ipynb).
 2. Підключити Google Drive (`drive.mount`).
 3. Переконатися, що CSV лежить у `WC_WeatherCity/03_Дані/`.
 4. Виконати всі комірки (Середовище виконання → Виконати все).
+5. Перевірити таблицю, результат перевірки JSON і графік температури. PNG зберігається в `05_Код_і_Colab`.
+
+Для перевірки даних локально виконайте `python3 scripts/validate_data.py` з кореня репозиторію. Скрипт перевіряє структуру CSV, дати, числові поля JSON і відповідність перших двох записів.
+
+## Робота двох підгруп
+
+| Підгрупа | Папка у 01_Управління | Гілка | Завдання |
+|---|---|---|---|
+| А | Підгрупа А | `team-a/docs` | технічне завдання, схема процесу та звіт |
+| Б | Підгрупа Б | `team-b/data` | дані, перевірка JSON та аналіз |
+
+Аналіз ведеться в `feature/colab-analysis`; [Pull Request №1](https://github.com/nazariiklymiuk-pi2502/weather-service/pull/1) спрямований до `main`.
